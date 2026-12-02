@@ -8,8 +8,7 @@ services:
       APP_PORT: 3000
 
   node:
-    # Replace with the tag and the multi-arch index digest the image workflow prints
-    image: ghcr.io/aviannetwork/avian-core:5.0.7@sha256:0000000000000000000000000000000000000000000000000000000000000000
+    image: ghcr.io/aviannetwork/avian-core:5.0.6@sha256:5c85a06d95faab73045b7a1ab2fd45b53b905aa7dc874f8fa4d3ad6c0f161126
     user: "1000:1000"
     restart: on-failure
     # Time for aviand to write its databases out on shutdown
@@ -27,8 +26,7 @@ services:
       RPC_ALLOW: "${NETWORK_IP}/16"
 
   web:
-    # Replace with the tag and the multi-arch index digest the dashboard workflow prints
-    image: ghcr.io/aviannetwork/avian-core-ui:1.0.0@sha256:0000000000000000000000000000000000000000000000000000000000000000
+    image: ghcr.io/aviannetwork/avian-core-ui:1.0.0@sha256:c3840440c03500dbdc6662507eec76cc9d4b3aee747a9efd7cc85ca1d1c3c85a
     user: "1000:1000"
     restart: on-failure
     depends_on:
