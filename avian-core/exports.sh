@@ -1,0 +1,10 @@
+# What other apps on the Umbrel use to reach this node
+export APP_AVIAN_NODE_HOST="avian-core_node_1"
+export APP_AVIAN_DATA_DIR="${EXPORTS_APP_DATA_DIR}/avian"
+export APP_AVIAN_NETWORK="mainnet"
+
+export APP_AVIAN_P2P_PORT="7895"
+export APP_AVIAN_RPC_PORT="7896"
+
+export APP_AVIAN_RPC_USER="umbrel"
+export APP_AVIAN_RPC_PASS="$(derive_entropy "${app_entropy_identifier}-rpc-password")"

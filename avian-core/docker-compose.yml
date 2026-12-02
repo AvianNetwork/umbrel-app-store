@@ -1,0 +1,41 @@
+version: "3.7"
+
+services:
+  app_proxy:
+    environment:
+      # <app-id>_<service>_1
+      APP_HOST: avian-core_web_1
+      APP_PORT: 3000
+
+  node:
+    # Replace with the tag and the multi-arch index digest the image workflow prints
+    image: ghcr.io/aviannetwork/avian-core:5.0.7@sha256:0000000000000000000000000000000000000000000000000000000000000000
+    user: "1000:1000"
+    restart: on-failure
+    # Time for aviand to write its databases out on shutdown
+    stop_grace_period: 15m
+    ports:
+      # Inbound peers. RPC stays on the Umbrel network, for the dashboard and other apps.
+      - "${APP_AVIAN_P2P_PORT}:${APP_AVIAN_P2P_PORT}"
+    volumes:
+      - ${APP_DATA_DIR}/data/avian:/data/avian
+    environment:
+      P2P_PORT: "${APP_AVIAN_P2P_PORT}"
+      RPC_PORT: "${APP_AVIAN_RPC_PORT}"
+      RPC_USER: "${APP_AVIAN_RPC_USER}"
+      RPC_PASS: "${APP_AVIAN_RPC_PASS}"
+      RPC_ALLOW: "${NETWORK_IP}/16"
+
+  web:
+    # Replace with the tag and the multi-arch index digest the dashboard workflow prints
+    image: ghcr.io/aviannetwork/avian-core-ui:1.0.0@sha256:0000000000000000000000000000000000000000000000000000000000000000
+    user: "1000:1000"
+    restart: on-failure
+    depends_on:
+      - node
+    environment:
+      RPC_HOST: "${APP_AVIAN_NODE_HOST}"
+      RPC_PORT: "${APP_AVIAN_RPC_PORT}"
+      RPC_USER: "${APP_AVIAN_RPC_USER}"
+      RPC_PASS: "${APP_AVIAN_RPC_PASS}"
+      P2P_PORT: "${APP_AVIAN_P2P_PORT}"
