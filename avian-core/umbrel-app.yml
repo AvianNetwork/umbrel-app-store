@@ -4,7 +4,7 @@ storage:
   dataRoot: data
 category: crypto
 name: Avian Core
-version: "5.0.6"
+version: "5.0.6-patch.1"
 tagline: Run a full node of the Avian Network
 icon: https://raw.githubusercontent.com/AvianNetwork/Avian/main/src/qt/res/icons/avian.png
 description: >-
@@ -32,7 +32,42 @@ path: ""
 defaultUsername: ""
 defaultPassword: ""
 releaseNotes: >-
-  First release of the Avian Core app.
+  Two widgets for the home screen: node stats (connections, mempool, X16RT and MinotaurX
+  hashrate) and blockchain sync.
+widgets:
+  - id: "stats"
+    type: "four-stats"
+    refresh: "5s"
+    endpoint: "web:3000/api/widget/stats"
+    link: ""
+    example:
+      type: "four-stats"
+      link: ""
+      items:
+        - title: "Connections"
+          text: "8"
+          subtext: "peers"
+        - title: "Mempool"
+          text: "12.4"
+          subtext: "kB"
+        - title: "X16RT"
+          text: "1.2"
+          subtext: "GH/s"
+        - title: "MinotaurX"
+          text: "35.0"
+          subtext: "MH/s"
+  - id: "sync"
+    type: "text-with-progress"
+    refresh: "2s"
+    endpoint: "web:3000/api/widget/sync"
+    link: ""
+    example:
+      type: "text-with-progress"
+      link: ""
+      title: "Blockchain sync"
+      text: "83%"
+      progressLabel: "Block 4,500,000 of 5,412,000"
+      progress: 0.83
 backupIgnore:
   - data/avian/blocks/*
   - data/avian/chainstate/*
