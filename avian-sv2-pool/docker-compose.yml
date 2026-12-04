@@ -1,0 +1,61 @@
+version: "3.7"
+
+services:
+  app_proxy:
+    environment:
+      # <app-id>_<service>_1
+      APP_HOST: avian-sv2-pool_web_1
+      APP_PORT: 8080
+
+  pool:
+    image: ghcr.io/aviannetwork/avian-sv2-pool:1.0.0@sha256:56557498e25c5e827171f9b8589e241ae04fe05c721a14187a2dc9bc84e9d45b
+    user: "1000:1000"
+    # The pool installs no SIGTERM handler, and pid 1 ignores signals it has not asked for
+    init: true
+    restart: on-failure
+    ports:
+      # The only published port. The stats port and the node's Stratum v2 port stay on the
+      # Umbrel network.
+      - "${APP_AVIAN_SV2_POOL_MINING_PORT}:3333"
+    volumes:
+      # Authority key (miners pin it), payout index per descriptor, coinbase tag
+      - ${APP_DATA_DIR}/data/pool:/data
+    environment:
+      COINBASE_TAG_FILE: /data/coinbase-tag
+    command:
+      - --chain=main
+      - --connect=${APP_AVIAN_NODE_HOST}:${APP_AVIAN_SV2_PORT}
+      - --mining-bind=0.0.0.0:3333
+      - --stats-bind=0.0.0.0:3334
+      - --allow-public-bind
+      - --payout-state=/data/payout-state
+      # Trust the node's key on first use: both ends are on the Umbrel network
+      - --insecure-tofu
+      - --pool-key=/data/pool-authority-key
+
+  # The only service with the node's RPC credentials: it checks what became of each block
+  resolver:
+    image: ghcr.io/aviannetwork/avian-sv2-pool-resolver:1.0.0@sha256:e165384baf729a919d429e225d1f247db7465b39618bdf40f3f5c99c284768d9
+    restart: on-failure
+    environment:
+      POOL_STATS: http://avian-sv2-pool_pool_1:3334/stats
+      RPC_URL: http://${APP_AVIAN_NODE_HOST}:${APP_AVIAN_RPC_PORT}/
+      RPC_USER: ${APP_AVIAN_RPC_USER}
+      RPC_PASSWORD: ${APP_AVIAN_RPC_PASS}
+
+  web:
+    image: ghcr.io/aviannetwork/avian-sv2-pool-web:1.0.0@sha256:4d89e1ef4b2dd84f45d318d62c2e545dfcb8a00695fd0c192219e69b7610f54c
+    user: "1000:1000"
+    restart: on-failure
+    volumes:
+      # A week of sampled stats, and the blocks found
+      - ${APP_DATA_DIR}/data/web:/data
+    environment:
+      POOL_STATS: http://avian-sv2-pool_pool_1:3334/stats
+      RESOLVER_BLOCKS: http://avian-sv2-pool_resolver_1:3335/blocks
+      NETWORK: mainnet
+      NODE_NOTE: >-
+        Mine on the Avian Network with your own node. The pool takes its work from the
+        Avian Core app on this Umbrel and hands the blocks your miners find straight to it.
+      MINING_HINT: avian-miner -a minotaurx --sv2=${DEVICE_DOMAIN_NAME}:${APP_AVIAN_SV2_POOL_MINING_PORT} --sv2-user=ADDRESS.worker1
+      MINING_HINT_X16RT: avian-miner -a x16rt --sv2=${DEVICE_DOMAIN_NAME}:${APP_AVIAN_SV2_POOL_MINING_PORT} --sv2-user=ADDRESS.worker1
