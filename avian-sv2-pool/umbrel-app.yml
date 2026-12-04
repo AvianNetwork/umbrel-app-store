@@ -4,7 +4,7 @@ storage:
   dataRoot: data
 category: crypto
 name: Avian Solo Pool
-version: "1.1.4"
+version: "1.1.5"
 tagline: Solo mine Avian over Stratum v2 on your own node
 icon: https://raw.githubusercontent.com/AvianNetwork/umbrel-app-store/main/gallery/avian-sv2-pool/icon.png
 description: >-
@@ -26,12 +26,17 @@ description: >-
 
   Avian Core has to be fully synchronised before the pool can hand out work.
 releaseNotes: >-
-  A block found right after the app starts is now listed within seconds. Before, it
-  waited until the list had finished looking back over the last two days, which took
-  about 25 minutes.
+  The browser tab shows this app's icon, so it is easy to tell apart from Avian Core.
 
 
-  The Settings section shows its four settings in two columns, and in one on a phone.
+  The coinbase tag's name is now limited to 71 characters, which is what the pool can
+  fit. A longer name used to be saved and then ignored when the pool started.
+
+
+  A block found just before you change the coinbase tag is still listed.
+
+
+  The page no longer says there is no pool fee when one is set in Settings.
 developer: Avian Network
 website: https://avn.network
 dependencies:
