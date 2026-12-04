@@ -4,7 +4,7 @@ storage:
   dataRoot: data
 category: crypto
 name: Avian Core
-version: "5.0.6-patch.7"
+version: "5.0.6-patch.8"
 tagline: Run a full node of the Avian Network
 icon: https://raw.githubusercontent.com/AvianNetwork/Avian/main/src/qt/res/icons/avian.png
 description: >-
@@ -23,16 +23,12 @@ description: >-
   host and port other apps on your Umbrel use to reach the node, and its Settings tab
   changes peers, memory use and the transaction index.
 releaseNotes: >-
-  Fixes saving on the Settings tab, which the previous version refused.
+  Apps that use this node, such as Avian Solo Pool, now get the right RPC password.
+  Before, they were given a different one and the node refused them.
 
 
-  The Settings tab changes how the node runs: incoming connections, the number of
-  peers, blocks only, a daily upload limit, memory for the database cache and the
-  mempool, and the transaction index. Saving restarts the node with the new settings.
-
-
-  The node now also serves block templates over Stratum v2 to mining apps on your
-  Umbrel.
+  The node's RPC password changes once with this update. After updating, restart any
+  app that uses the node so it picks up the new password.
 
 developer: Avian Network
 website: https://avn.network

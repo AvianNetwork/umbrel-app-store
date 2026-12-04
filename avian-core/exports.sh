@@ -9,4 +9,6 @@ export APP_AVIAN_RPC_PORT="7896"
 export APP_AVIAN_SV2_PORT="8442"
 
 export APP_AVIAN_RPC_USER="umbrel"
-export APP_AVIAN_RPC_PASS="$(derive_entropy "${app_entropy_identifier}-rpc-password")"
+# A fixed name, not ${app_entropy_identifier}: an app that depends on this one sources the
+# file as itself, and would otherwise derive a different password
+export APP_AVIAN_RPC_PASS="$(derive_entropy "avian-core-rpc-password")"
