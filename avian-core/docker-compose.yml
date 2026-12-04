@@ -26,7 +26,7 @@ services:
       RPC_ALLOW: "${NETWORK_IP}/16"
 
   web:
-    image: ghcr.io/aviannetwork/avian-core-ui:1.1.1@sha256:84c79fa8d64e44ec2357e047e27b1a5edab0e70456881f0c7f76af1ad5569eac
+    image: ghcr.io/aviannetwork/avian-core-ui:1.2.0@sha256:749412f8c49120dba758c33990b3bbf3354012f578850145278747695db2137d
     user: "1000:1000"
     restart: on-failure
     depends_on:

@@ -4,7 +4,7 @@ storage:
   dataRoot: data
 category: crypto
 name: Avian Core
-version: "5.0.6-patch.2"
+version: "5.0.6-patch.3"
 tagline: Run a full node of the Avian Network
 icon: https://raw.githubusercontent.com/AvianNetwork/Avian/main/src/qt/res/icons/avian.png
 description: >-
@@ -17,13 +17,14 @@ description: >-
   is checked. Leave the app running until it has caught up.
 
 
-  The dashboard shows how far the node has synchronised, its peers, the mempool, the
+  The dashboard shows how far the node has synchronised, a globe of its peers, the mempool, the
   latest blocks with the algorithm that mined them, and the network hashrate and
   difficulty of X16RT and MinotaurX. Its Connect tab has the P2P address and the RPC
   host and port other apps on your Umbrel use to reach the node.
 releaseNotes: >-
-  The dashboard's Connect tab no longer shows the RPC user and password. Apps that use
-  this node receive them from Umbrel.
+  The dashboard opens on a globe with a line from your node to each of its peers.
+  Locations are approximate, by country, and are looked up on your Umbrel: no address
+  is sent anywhere.
 
 developer: Avian Network
 website: https://avn.network
