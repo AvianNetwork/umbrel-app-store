@@ -4,9 +4,9 @@ storage:
   dataRoot: data
 category: crypto
 name: Avian Solo Pool
-version: "1.0.0"
+version: "1.1.1"
 tagline: Solo mine Avian over Stratum v2 on your own node
-icon: https://raw.githubusercontent.com/AvianNetwork/Avian/main/src/qt/res/icons/avian.png
+icon: https://raw.githubusercontent.com/AvianNetwork/umbrel-app-store/main/gallery/avian-sv2-pool/icon.png
 description: >-
   A Stratum v2 solo pool for Avian that takes its block templates from the Avian Core app
   on your Umbrel. Point your miners at it and every block they find pays the address,
@@ -24,7 +24,18 @@ description: >-
 
 
   Avian Core has to be fully synchronised before the pool can hand out work.
-releaseNotes: ""
+releaseNotes: >-
+  Blocks found now show in the Blocks list. Update Avian Core to 5.0.6-patch.8 first: it
+  gives this app the right password for the node. After the update the list looks back
+  about two days, so blocks found before it appear too.
+
+
+  A new Settings section changes the coinbase tag's name, the shares per minute each
+  miner aims for, and an optional fee and donation address for sharing the pool.
+  Saving restarts the pool.
+
+
+  The page is reworded for a pool on your own node.
 developer: Avian Network
 website: https://avn.network
 dependencies:
