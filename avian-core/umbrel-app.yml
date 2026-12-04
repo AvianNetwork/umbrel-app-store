@@ -33,7 +33,10 @@ repo: https://github.com/AvianNetwork/Avian
 support: https://github.com/AvianNetwork/Avian/issues
 
 port: 7897
-gallery: []
+gallery:
+  - https://raw.githubusercontent.com/AvianNetwork/umbrel-app-store/main/gallery/avian-core/1.png
+  - https://raw.githubusercontent.com/AvianNetwork/umbrel-app-store/main/gallery/avian-core/2.png
+  - https://raw.githubusercontent.com/AvianNetwork/umbrel-app-store/main/gallery/avian-core/3.png
 path: ""
 
 defaultUsername: ""
