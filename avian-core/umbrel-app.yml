@@ -4,7 +4,7 @@ storage:
   dataRoot: data
 category: crypto
 name: Avian Core
-version: "5.0.6-patch.3"
+version: "5.0.6-patch.4"
 tagline: Run a full node of the Avian Network
 icon: https://raw.githubusercontent.com/AvianNetwork/Avian/main/src/qt/res/icons/avian.png
 description: >-
@@ -22,9 +22,8 @@ description: >-
   difficulty of X16RT and MinotaurX. Its Connect tab has the P2P address and the RPC
   host and port other apps on your Umbrel use to reach the node.
 releaseNotes: >-
-  The dashboard opens on a globe with a line from your node to each of its peers.
-  Locations are approximate, by country, and are looked up on your Umbrel: no address
-  is sent anywhere.
+  The dashboard now updates live: a new block appears the moment your node accepts it,
+  highlighted in the list, with a ring spreading from your node on the globe.
 
 developer: Avian Network
 website: https://avn.network
