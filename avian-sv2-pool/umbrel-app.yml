@@ -45,7 +45,12 @@ repo: https://github.com/AvianNetwork/avian-sv2-pool-docker
 support: https://github.com/AvianNetwork/avian-sv2-pool-docker/issues
 
 port: 7898
-gallery: []
+gallery:
+  - https://raw.githubusercontent.com/AvianNetwork/umbrel-app-store/main/gallery/avian-sv2-pool/1.png
+  - https://raw.githubusercontent.com/AvianNetwork/umbrel-app-store/main/gallery/avian-sv2-pool/2.png
+  - https://raw.githubusercontent.com/AvianNetwork/umbrel-app-store/main/gallery/avian-sv2-pool/3.png
+  - https://raw.githubusercontent.com/AvianNetwork/umbrel-app-store/main/gallery/avian-sv2-pool/4.png
+  - https://raw.githubusercontent.com/AvianNetwork/umbrel-app-store/main/gallery/avian-sv2-pool/5.png
 path: ""
 
 defaultUsername: ""
