@@ -4,7 +4,7 @@ storage:
   dataRoot: data
 category: crypto
 name: Avian Core
-version: "5.0.6-patch.6"
+version: "5.0.6-patch.7"
 tagline: Run a full node of the Avian Network
 icon: https://raw.githubusercontent.com/AvianNetwork/Avian/main/src/qt/res/icons/avian.png
 description: >-
@@ -23,7 +23,10 @@ description: >-
   host and port other apps on your Umbrel use to reach the node, and its Settings tab
   changes peers, memory use and the transaction index.
 releaseNotes: >-
-  A new Settings tab changes how the node runs: incoming connections, the number of
+  Fixes saving on the Settings tab, which the previous version refused.
+
+
+  The Settings tab changes how the node runs: incoming connections, the number of
   peers, blocks only, a daily upload limit, memory for the database cache and the
   mempool, and the transaction index. Saving restarts the node with the new settings.
 

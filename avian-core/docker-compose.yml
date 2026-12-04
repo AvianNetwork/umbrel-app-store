@@ -31,8 +31,10 @@ services:
       SV2_ALLOW: "${NETWORK_IP}/16"
 
   web:
-    image: ghcr.io/aviannetwork/avian-core-ui:1.5.0@sha256:cea659250b8e3ee6f081d3ef9ed186cf28b44e7e140fe3040315dace481f08df
-    user: "1000:1000"
+    image: ghcr.io/aviannetwork/avian-core-ui:1.5.1@sha256:ea7fda4814eb3877efcb473f035d310d1a15fd5e09f46639fe3be450ffc296c7
+    # Starts as root only to give data/settings to 1000:1000 (an update creates it owned by
+    # root), then drops to 1000:1000 before serving anything
+    user: "0:0"
     restart: on-failure
     depends_on:
       - node
@@ -45,5 +47,7 @@ services:
       RPC_PASS: "${APP_AVIAN_RPC_PASS}"
       P2P_PORT: "${APP_AVIAN_P2P_PORT}"
       SETTINGS_DIR: /data/settings
-      # Only requests through the app proxy, which has the Umbrel login, may change settings
-      TRUSTED_PROXY: avian-core_app_proxy_1
+      # Only requests through the proxy with the Umbrel login may change settings. umbrelOS 1.x
+      # runs it on the host, so it connects from the network gateway; older versions ran it as
+      # this container.
+      TRUSTED_PROXY: gateway,avian-core_app_proxy_1
