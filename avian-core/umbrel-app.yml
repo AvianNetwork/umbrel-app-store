@@ -4,7 +4,7 @@ storage:
   dataRoot: data
 category: crypto
 name: Avian Core
-version: "5.0.6-patch.5"
+version: "5.0.6-patch.6"
 tagline: Run a full node of the Avian Network
 icon: https://raw.githubusercontent.com/AvianNetwork/Avian/main/src/qt/res/icons/avian.png
 description: >-
@@ -20,12 +20,16 @@ description: >-
   The dashboard shows how far the node has synchronised, a globe of its peers, the mempool, the
   latest blocks with the algorithm that mined them, and the network hashrate and
   difficulty of X16RT and MinotaurX, with charts of the last 24 hours or 7 days. Its Connect tab has the P2P address and the RPC
-  host and port other apps on your Umbrel use to reach the node.
+  host and port other apps on your Umbrel use to reach the node, and its Settings tab
+  changes peers, memory use and the transaction index.
 releaseNotes: >-
-  A new Charts tab shows the last 24 hours or 7 days of the network: hashrate and
-  difficulty of X16RT and MinotaurX, blocks found by each, and transactions. The first
-  time you open it, the node reads a week of blocks, which can take a minute on a
-  Raspberry Pi.
+  A new Settings tab changes how the node runs: incoming connections, the number of
+  peers, blocks only, a daily upload limit, memory for the database cache and the
+  mempool, and the transaction index. Saving restarts the node with the new settings.
+
+
+  The node now also serves block templates over Stratum v2 to mining apps on your
+  Umbrel.
 
 developer: Avian Network
 website: https://avn.network

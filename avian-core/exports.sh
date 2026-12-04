@@ -5,6 +5,8 @@ export APP_AVIAN_NETWORK="mainnet"
 
 export APP_AVIAN_P2P_PORT="7895"
 export APP_AVIAN_RPC_PORT="7896"
+# Stratum v2 Template Provider, for mining apps. No password: reachable on the Umbrel network only.
+export APP_AVIAN_SV2_PORT="8442"
 
 export APP_AVIAN_RPC_USER="umbrel"
 export APP_AVIAN_RPC_PASS="$(derive_entropy "${app_entropy_identifier}-rpc-password")"

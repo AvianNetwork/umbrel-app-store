@@ -8,32 +8,42 @@ services:
       APP_PORT: 3000
 
   node:
-    image: ghcr.io/aviannetwork/avian-core:5.0.6@sha256:5c85a06d95faab73045b7a1ab2fd45b53b905aa7dc874f8fa4d3ad6c0f161126
+    image: ghcr.io/aviannetwork/avian-core:5.0.6-1@sha256:863d767700d39e3867431846200bcfdfc1e96959190e1f296805b9df707bc451
     user: "1000:1000"
     restart: on-failure
     # Time for aviand to write its databases out on shutdown
     stop_grace_period: 15m
     ports:
-      # Inbound peers. RPC stays on the Umbrel network, for the dashboard and other apps.
+      # Inbound peers. RPC and Stratum v2 stay on the Umbrel network, for the dashboard and other apps.
       - "${APP_AVIAN_P2P_PORT}:${APP_AVIAN_P2P_PORT}"
     volumes:
       - ${APP_DATA_DIR}/data/avian:/data/avian
+      # Written by the dashboard's Settings page, read at each start
+      - ${APP_DATA_DIR}/data/settings:/data/settings:ro
     environment:
       P2P_PORT: "${APP_AVIAN_P2P_PORT}"
       RPC_PORT: "${APP_AVIAN_RPC_PORT}"
       RPC_USER: "${APP_AVIAN_RPC_USER}"
       RPC_PASS: "${APP_AVIAN_RPC_PASS}"
       RPC_ALLOW: "${NETWORK_IP}/16"
+      # Block templates for mining apps such as a Stratum v2 pool
+      SV2_PORT: "${APP_AVIAN_SV2_PORT}"
+      SV2_ALLOW: "${NETWORK_IP}/16"
 
   web:
-    image: ghcr.io/aviannetwork/avian-core-ui:1.4.0@sha256:3a6b3b0bf105459b52added1cef95b2fb9083cda224477422693e464fa2e8daa
+    image: ghcr.io/aviannetwork/avian-core-ui:1.5.0@sha256:cea659250b8e3ee6f081d3ef9ed186cf28b44e7e140fe3040315dace481f08df
     user: "1000:1000"
     restart: on-failure
     depends_on:
       - node
+    volumes:
+      - ${APP_DATA_DIR}/data/settings:/data/settings
     environment:
       RPC_HOST: "${APP_AVIAN_NODE_HOST}"
       RPC_PORT: "${APP_AVIAN_RPC_PORT}"
       RPC_USER: "${APP_AVIAN_RPC_USER}"
       RPC_PASS: "${APP_AVIAN_RPC_PASS}"
       P2P_PORT: "${APP_AVIAN_P2P_PORT}"
+      SETTINGS_DIR: /data/settings
+      # Only requests through the app proxy, which has the Umbrel login, may change settings
+      TRUSTED_PROXY: avian-core_app_proxy_1
