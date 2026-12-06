@@ -8,7 +8,7 @@ services:
       APP_PORT: 3000
 
   node:
-    image: ghcr.io/aviannetwork/avian-core:5.0.6-2@sha256:61dd3cceb39f0ef7321667177352c444a49af18919fa2580b5c048bc47eb4bd6
+    image: ghcr.io/aviannetwork/avian-core:5.0.6-3@sha256:e19ce9956868673f54b3b21b9c31ba081c0ae69ff9d5568df7c5135615ae2484
     user: "1000:1000"
     restart: on-failure
     # Time for aviand to write its databases out on shutdown
@@ -31,7 +31,7 @@ services:
       SV2_ALLOW: "${NETWORK_IP}/16"
 
   web:
-    image: ghcr.io/aviannetwork/avian-core-ui:1.6.1@sha256:eeb8d54eefb840146e00a7481d1824862c50404b1ad2d92aa861344aba50198d
+    image: ghcr.io/aviannetwork/avian-core-ui:1.7.0@sha256:6d846ecb911cb4e268081c0d55eeb519b9ec89664ecae4133e82d8c7c2506dd9
     # Starts as root only to give data/settings to 1000:1000 (an update creates it owned by
     # root), then drops to 1000:1000 before serving anything
     user: "0:0"
