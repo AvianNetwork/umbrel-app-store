@@ -4,7 +4,7 @@ storage:
   dataRoot: data
 category: crypto
 name: Avian Core
-version: "5.0.6-patch.12"
+version: "5.0.6-patch.13"
 tagline: Run a full node of the Avian Network
 icon: https://raw.githubusercontent.com/AvianNetwork/Avian/main/src/qt/res/icons/avian.png
 description: >-
@@ -23,10 +23,9 @@ description: >-
   host and port other apps on your Umbrel use to reach the node, and its Settings tab
   changes peers, memory use and the transaction index.
 releaseNotes: >-
-  Settings has an External address: the public IP other nodes reach this one at, for an
-  Umbrel behind port forwarding or on a second public address. The node advertises it to
-  its peers and the Connect tab shows it. Left empty, the node learns its address from its
-  peers as before.
+  During the first sync the dashboard and the sync widget show the download of the block
+  headers, with their count and percentage, until the headers have caught up. They showed
+  0% and "verifying blocks" while the node was still fetching headers.
 
 developer: Avian Network
 website: https://avn.network
