@@ -8,7 +8,7 @@ services:
       APP_PORT: 3000
 
   node:
-    image: ghcr.io/aviannetwork/avian-core:5.0.6-3@sha256:e19ce9956868673f54b3b21b9c31ba081c0ae69ff9d5568df7c5135615ae2484
+    image: ghcr.io/aviannetwork/avian-core:5.0.7@sha256:66b20fd3c1f29d4a09c53c21aa7649110376850425657805ae439a070046b081
     user: "1000:1000"
     restart: on-failure
     # Time for aviand to write its databases out on shutdown

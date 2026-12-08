@@ -4,7 +4,7 @@ storage:
   dataRoot: data
 category: crypto
 name: Avian Core
-version: "5.0.6-patch.13"
+version: "5.0.7"
 tagline: Run a full node of the Avian Network
 icon: https://raw.githubusercontent.com/AvianNetwork/Avian/main/src/qt/res/icons/avian.png
 description: >-
@@ -23,9 +23,19 @@ description: >-
   host and port other apps on your Umbrel use to reach the node, and its Settings tab
   changes peers, memory use and the transaction index.
 releaseNotes: >-
-  During the first sync the dashboard and the sync widget show the download of the block
-  headers, with their count and percentage, until the headers have caught up. They showed
-  0% and "verifying blocks" while the node was still fetching headers.
+  Avian Core 5.0.7. Every node should upgrade: it restores a block rule of 4.2.1 that
+  earlier 5.x releases left out (a minimum block version once assets are active), so the
+  node stays on the same chain as the rest of the network. It can also download valid
+  blocks larger than 4 MB, which no earlier release could.
+
+
+  It brings four security fixes from Bitcoin Core 30.4 and 30.5, fixes to the asset
+  database, the wallet and PSBTs, and new sync hints that make a first sync faster. The
+  first block after a start no longer holds the node for about 20 seconds.
+
+
+  No reindex or resync is needed. Full release notes:
+  https://github.com/AvianNetwork/Avian/releases/tag/v5.0.7
 
 developer: Avian Network
 website: https://avn.network
