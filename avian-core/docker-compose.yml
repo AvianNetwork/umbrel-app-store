@@ -31,7 +31,7 @@ services:
       SV2_ALLOW: "${NETWORK_IP}/16"
 
   web:
-    image: ghcr.io/aviannetwork/avian-core-ui:1.7.1@sha256:6dc3cf127789f709da14234c2d42645c725f3986251bd42e076195425ea3fba4
+    image: ghcr.io/aviannetwork/avian-core-ui:1.8.0@sha256:e188ca4e3b3b047e8f50e8aa6ec85f36420661766d5ecce72944783aa4803cf8
     # Starts as root only to give data/settings to 1000:1000 (an update creates it owned by
     # root), then drops to 1000:1000 before serving anything
     user: "0:0"
