@@ -8,7 +8,7 @@ services:
       APP_PORT: 8080
 
   pool:
-    image: ghcr.io/aviannetwork/avian-sv2-pool:1.1.8@sha256:fe5e9bd3c6f1abaf5b011964fb99ddc7e8bcff95293448b6a42eaeb63806f659
+    image: ghcr.io/aviannetwork/avian-sv2-pool:1.1.9@sha256:9cac3b2b3731de1209471aeb4e5fcd69b020fbfda3b16da7f72651762b577356
     user: "1000:1000"
     # The pool installs no SIGTERM handler, and pid 1 ignores signals it has not asked for
     init: true
@@ -38,7 +38,7 @@ services:
 
   # The only service with the node's RPC credentials: it checks what became of each block
   resolver:
-    image: ghcr.io/aviannetwork/avian-sv2-pool-resolver:1.1.8@sha256:5b38426874c7cb13b64d82f8d6b092703f5ba635f467a6343ac7bd3ce666fcd0
+    image: ghcr.io/aviannetwork/avian-sv2-pool-resolver:1.1.9@sha256:6437ca682db04c4f47c4cfd06154b0538f1c9898e95dcf7f0d50f4e8d4bf9a72
     restart: on-failure
     environment:
       POOL_STATS: http://avian-sv2-pool_pool_1:3334/stats
@@ -49,7 +49,7 @@ services:
       SCAN_BACK: "5760"
 
   web:
-    image: ghcr.io/aviannetwork/avian-sv2-pool-web:1.1.8@sha256:f1bc181faa64749e21e23810116fa8b227ccea98937bd6cade015890cbc7a180
+    image: ghcr.io/aviannetwork/avian-sv2-pool-web:1.1.9@sha256:ad01baaa4cd0d984b3794b44665da2aeba7d5ee0ba509632054cd84576068394
     user: "1000:1000"
     restart: on-failure
     volumes:

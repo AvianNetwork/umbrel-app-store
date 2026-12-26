@@ -4,7 +4,7 @@ storage:
   dataRoot: data
 category: crypto
 name: Avian Solo Pool
-version: "1.1.8"
+version: "1.1.9"
 tagline: Solo mine Avian over Stratum v2 on your own node
 icon: https://raw.githubusercontent.com/AvianNetwork/umbrel-app-store/main/gallery/avian-sv2-pool/icon.png
 description: >-
@@ -26,6 +26,11 @@ description: >-
 
   Avian Core has to be fully synchronised before the pool can hand out work.
 releaseNotes: >-
+  Blocks found pages through every block the pool has kept, not just the newest 50, with
+  Newest and Oldest buttons. A filter shows blocks in the chain (the default, which includes
+  any still waiting for a verdict), off the chain or all of them, with a count on each. The
+  filter and the rows per page are remembered in the browser.
+
   A coinbase tag name set in Settings no longer replaces this install's own code: the tag
   is now /avian-sv2/<name>/<code>/. Two pools that picked the same name stamped the same
   tag, and each listed the other's blocks as found. A name may now have up to 62
